@@ -1,0 +1,29 @@
+{
+  "fullscan_289": {
+    "chamfer_cm": 1.6994417650118967,
+    "hausdorff_cm": 6.447882054862425,
+    "views": 289,
+    "seconds": 138.5
+  },
+  "orbit_ep0": {
+    "chamfer_cm": 1.5373371857214584,
+    "hausdorff_cm": 10.167745541494131,
+    "views": 13,
+    "seconds": 10.0,
+    "coverage": 0.8908002477121035
+  },
+  "random_ep0": {
+    "chamfer_cm": 1.544327111633015,
+    "hausdorff_cm": 7.9084858597667065,
+    "views": 13,
+    "seconds": 10.7,
+    "coverage": 0.9039427509805271
+  },
+  "sac_stoch_ep0": {
+    "chamfer_cm": 1.5430901828925803,
+    "hausdorff_cm": 9.605889118054636,
+    "views": 13,
+    "seconds": 12.6,
+    "coverage": 0.8985068464873047
+  }
+}

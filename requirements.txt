@@ -1,0 +1,11 @@
+bpy==4.2.0
+stable-baselines3==2.3.2
+gymnasium==0.29.1
+opencv-python-headless
+scikit-learn
+OpenEXR
+numba
+scikit-image
+scipy
+pandas
+matplotlib

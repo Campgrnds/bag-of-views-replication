@@ -1,0 +1,50 @@
+{
+  "sac_3": {
+    "chamfer_cm": 1.4420283492916006,
+    "hausdorff_cm": 13.662985653614342,
+    "chosen_views": 3,
+    "images": 4,
+    "coverage": 0.8630702539049061,
+    "seconds": 18.3
+  },
+  "sac_6": {
+    "chamfer_cm": 1.5233794368113964,
+    "hausdorff_cm": 9.292193012739723,
+    "chosen_views": 6,
+    "images": 7,
+    "coverage": 0.8998142159223835,
+    "seconds": 36.4
+  },
+  "sac_12": {
+    "chamfer_cm": 1.566625909463195,
+    "hausdorff_cm": 7.440621362967989,
+    "chosen_views": 12,
+    "images": 13,
+    "coverage": 0.9113741140851854,
+    "seconds": 93.5
+  },
+  "random_3": {
+    "chamfer_cm": 1.6457571191669087,
+    "hausdorff_cm": 17.313159401807138,
+    "chosen_views": 3,
+    "images": 4,
+    "coverage": 0.7868987820821578,
+    "seconds": 27.2
+  },
+  "random_6": {
+    "chamfer_cm": 1.6140761935617753,
+    "hausdorff_cm": 17.31534219915276,
+    "chosen_views": 6,
+    "images": 7,
+    "coverage": 0.8077478841257827,
+    "seconds": 68.3
+  },
+  "random_12": {
+    "chamfer_cm": 1.5461115901601759,
+    "hausdorff_cm": 8.397355560755662,
+    "chosen_views": 12,
+    "images": 13,
+    "coverage": 0.9039427509805271,
+    "seconds": 197.5
+  }
+}

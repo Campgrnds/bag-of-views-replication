@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+logs/
+results/**/*.zip
+results/*.ply
+results/*.log
+results/Claude outputs/
+results/m4_files/
+.DS_Store
