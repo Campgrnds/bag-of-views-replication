@@ -31,7 +31,7 @@ project/
 ```
 mkdir project && cd project
 git clone https://github.com/ACIS2021/ViewPlanningToolbox.git vpt
-git clone https://github.com/ayushyadav1783-cmd/bag-of-views-replication.git bov
+git clone https://github.com/ary22-gif/bag-of-views-replication.git bov
 conda create -n bov python=3.11 -y && conda activate bov
 pip install -r bov/requirements.txt
 cd bov && python vpt_fullscan.py
