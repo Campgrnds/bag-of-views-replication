@@ -22,6 +22,8 @@ project/
     recon_progress.py        reconstruction after 3, 6 and 12 chosen views
     oracle_and_revisits.py   best fixed 13-view set (greedy, from the full scan) and repeated-view counts
     plots.py                 figures
+    verify_tables.py         recomputes the report's Tables 3 to 9 from results/*.json (standard library only, no Blender)
+    m4_patch.py              one-time milestone 4 patch (adds --tau_hist, --words and BOV_LIGHT); already applied in this repo
     run_all.sh, run_m3.sh, run_m4.sh   every run for milestones 2, 3 and 4
     results/                 result JSON files, episode logs and figures (model checkpoints not included)
 ```
@@ -51,10 +53,16 @@ Always `conda activate bov` first: in another environment `import bpy` fails and
 | TSDF | `python tsdf_eval.py fullscan` and `python tsdf_eval.py episode sac_stoch` |
 | Reconstruction progress | `python recon_progress.py eval_mac_s1.json sac_stoch sac` |
 | Oracle and revisits | `python oracle_and_revisits.py` |
+| Check the report's tables | `python verify_tables.py` (reads the saved results; works in any Python 3, no setup) |
 | All milestone 4 runs | `caffeinate -is bash run_m4.sh` (about 3 hours on an M4 MacBook) |
 
 Hardware used: Apple MacBook, M4, 16 GB, CPU only (Cycles CPU rendering, PyTorch on CPU).
 One 3,000-step training run takes about 11.5 minutes.
+The seed 0 run (`results/sac_s0`, evaluated in `eval_all.json` and `eval_stoch.json`) is the earlier milestone 2
+cloud VM run (53 minutes); every other run in `results/` is from the Mac.
+
+Model checkpoints are not in the repository, so the `evaluate.py` commands above need a training run first.
+The tables can be checked without one: `python verify_tables.py`.
 
 ## Main results (12 views after the start view, 10 starts)
 
@@ -67,3 +75,25 @@ One 3,000-step training run takes about 11.5 minutes.
 | SAC deterministic (3 seeds) | 60.3 ± 1.6% | -340.2 ± 0.7 |
 
 See the final report for the full analysis (collapse ablation, lighting, settings study, longer training).
+
+## Notes for readers
+
+- **Difference from the paper's reward.** The paper keeps one vocabulary per azimuth sector and scores a new view
+  against the vocabulary of its own sector. `bov_env.py` keeps one bag for the whole episode and clusters each
+  image on its own (30 words per view).
+- **Which model each reconstruction uses.** `tsdf_metrics.json` (report Table 3, Figure 4) is episode 0 of the
+  seed 0 model; `recon_progress.json` (report Table 6, Figure 6) is episode 0 of the seed 1 model, so the two
+  "episode 0" results differ.
+- **What the policy learned.** The saved camera positions show a policy that barely depends on its input. The
+  deterministic policy (seed 1) ends at the same pose (R 2.89, azimuth 171°, elevation 21°) from all 10 starts.
+  The stochastic policy's azimuths are spread like uniform random (sd 108° against 104°), with a preference for a
+  close, low camera (R 2.9, elevation 26°, against 3.45 and 41° for random views). `verify_tables.py` prints
+  these numbers.
+
+## Contributions
+
+| Member | Work |
+| --- | --- |
+| Ayush Ramashankar Yadav | Paper selection and survey; environment, reward and training code; all experiment runs; analysis and figures; slide decks and speaker scripts; final report. |
+| Brandon Webster | Milestone 0 topic exploration, the milestone 1 proposal deck and the backup ViewSphere-RL proposal; presented the first half of every milestone video (recap, MDP, replicated experiments) and drafted the speaker notes for that half; verification pass on the final report (`verify_tables.py`, paper values checked against the arXiv PDF); reviewed results and slides; peer discussions. |
+| Aliya Laliwala | Presented the second half of every milestone video (new experiments, conclusions); recorded and submitted the milestone videos; reviewed results and slides; peer discussions. |
