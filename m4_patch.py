@@ -19,7 +19,7 @@ def patch(fn, edits, marker):
         return
     for old, new in edits:
         if old not in s:
-            sys.exit(f"{fn}: could not find\n  {old}\nnothing was changed in this file; send this message to Claude")
+            sys.exit(f"{fn}: could not find\n  {old}\nnothing was changed in this file")
         s = s.replace(old, new, 1)
     open(p, "w").write(s)
     print(f"{fn}: patched")
