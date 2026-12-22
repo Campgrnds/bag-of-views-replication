@@ -7,6 +7,22 @@ on the authors' View Planning Toolbox (VPT), trained with Stable-Baselines3 SAC.
 
 Group 17: Ayush Ramashankar Yadav, Brandon Webster, Aliya Laliwala.
 
+## Overview
+
+**What it does.** A reinforcement learning agent chooses where a camera should look next so that a building can be reconstructed in 3D from a few images instead of a full scan. We rebuilt the paper's method, trained it with Soft Actor-Critic (SAC), and added our own baselines and ablations.
+
+**What we found.** The agent's 13 views rebuild the test house about as well as a 289-view scan. Our baselines also show the limits of the method: random views reach nearly the same coverage (89.2% against 89.6%), and the learned policy barely depends on what the camera sees.
+
+![Reconstructed house from 289 scan views and from 13 agent-chosen views](results/fig_meshes.png)
+
+*Left: 289-view scan. Right: 13 views chosen by the SAC agent (stochastic policy, one episode).*
+
+![Surface coverage after each view for SAC, random and orbit policies](results/fig_coverage_curves.png)
+
+*Surface coverage after each chosen view.*
+
+**[Read the final report (PDF)](results/Group17_Final_Report.pdf)**
+
 ## Layout
 
 ```
