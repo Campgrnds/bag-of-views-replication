@@ -1,4 +1,4 @@
-Read blend: "/home/claude/proj/vpt/uav_camera/PoseRenderer/depth_and_rgb.blend"
+Read blend: "~/proj/vpt/uav_camera/PoseRenderer/depth_and_rgb.blend"
 Fra:1 Mem:12.70M (Peak 12.70M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | walls
 Fra:1 Mem:12.71M (Peak 12.71M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | ground
 Fra:1 Mem:12.71M (Peak 12.71M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | shed
@@ -16627,7 +16627,7 @@ Fra:1 Mem:16.04M (Peak 21.69M) | Time:00:00.77 | Compositing | Operation 6-5
 Saved: '/tmp/bov_render/987/0001.exr'
 VPT HemisphereScan: 289 views rendered in 259 s (0.90 s/view)
 observable house surface: 72.7% of sampled points
-/home/claude/proj/bov/vpt_fullscan.py:53: RuntimeWarning: overflow encountered in cast
+~/proj/bov/vpt_fullscan.py:53: RuntimeWarning: overflow encountered in cast
   depth=np.stack(depths).astype(np.float16))
 Warning: No module named 'pycuda'
 Failed to import PyCUDA. Running fusion in CPU mode.
